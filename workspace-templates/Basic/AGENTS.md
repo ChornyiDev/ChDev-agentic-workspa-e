@@ -217,7 +217,7 @@ Use this profile only when `{{active_profile}}` is `flutterflow`.
 - Validate external inputs and handle expected failure modes.
 - Prefer explicit types and validated data boundaries.
 - Reuse existing abstractions when they fit; avoid premature abstractions that add no clear value.
-- Add or update tests for behavior changes when the project has an applicable test layer.
+- Add or update tests for behavior changes when the project has an applicable test layer. Whenever a task requires tests, write or update those tests before changing the implementation they cover.
 - Do not cut scope silently to make a task appear complete.
 
 ### Repository-specific conventions
