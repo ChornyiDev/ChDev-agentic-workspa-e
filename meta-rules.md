@@ -12,7 +12,8 @@ This is the **Single Source of Truth** for AI behavior, architectural decisions,
 ## 0. Language Requirement
 **CRITICAL:** ALL technical documentation, roadmap files, architectural plans, milestones, and code comments MUST be written exclusively in **English**.
 Keep workspace instructions aligned to this standard for cross-IDE and cross-agent interoperability.
-- **Тексти для людей:** Документацію, презентації, листи, специфікації та інші матеріали, призначені для читання людьми, готуй із використанням скіла humanizer. Завантажуй його перед написанням або редагуванням таких текстів і дотримуйся його рекомендацій, зберігаючи точність, зміст.
+- **Strict Relative Paths:** All file, directory, and workspace references in conversation, plans, roadmaps, autopsies, specifications, and documentation MUST strictly use relative links and paths (e.g., `[filename.ext](./path/to/filename.ext)` or `path/to/file.ext`). Never use absolute filesystem paths or `file:///...` links under any circumstances.
+- **Human-Facing Text:** Prepare documentation, presentations, letters, specifications, and other materials intended for human readers using the humanizer skill. Load it before writing or editing such texts and follow its recommendations while preserving accuracy and substance.
 
 ---
 
@@ -158,3 +159,9 @@ Follow this flow:
     - Extract, structure, and save as proper Markdown/docs.
     - Delete or clear the processed source file from `raw/`.
 - **`archive/` Protocol:** Do not permanently delete substantial legacy code, outdated docs, or replaced specs. Move to `archive/` with a deprecation note or timestamp at the top.
+
+---
+
+## 10. Workspace Creation & Implementation Protocol
+- **Mandatory Registry Addition:** Whenever creating a new workspace from the Basic template or adopting the agentic template into an existing project, the workspace MUST immediately be registered in the central `WORKSPACES.md` file in `ChDev-agentic-workspaсe`.
+- **Required Details:** Record the workspace name, location path, active technology profile, agent rules file (`AGENTS.md`), installed skills, and a concise summary of project purpose and state.

@@ -14,6 +14,7 @@ engineering rules, safety constraints, and the active technology profile.
 - After initialization, unresolved template placeholders are forbidden.
 - Active technology profile: `{{active_profile}}`.
 - Initialization must retain exactly one profile block from Section 6 and remove every inactive profile block and its unused directories.
+- **Workspace Registration:** During creation or adoption of this workspace, it MUST be registered in the master workspace registry (`WORKSPACES.md` in `ChDev-agentic-workspaсe`).
 <!-- TEMPLATE-STATE:END -->
 
 ## 1. Project Context
@@ -29,10 +30,11 @@ engineering rules, safety constraints, and the active technology profile.
 
 - Write all technical documentation, architecture plans, roadmap files, milestones, code comments, and workspace instructions in English.
 - Use concise, explicit technical language and reference concrete files and paths.
+- **Strict Relative Paths:** All file, directory, and workspace references in conversation, plans, roadmaps, autopsies, specifications, and documentation MUST strictly use relative links and paths (e.g., `[filename.ext](./path/to/filename.ext)` or `path/to/file.ext`). Never use absolute filesystem paths or `file:///...` links under any circumstances.
 - Propose architecture before executing large or high-risk changes.
 - Surface assumptions, risks, edge cases, security concerns, and performance implications.
 - Use terminology native to the active technology profile.
-- **Тексти для людей:** Документацію, презентації, листи, специфікації та інші матеріали, призначені для читання людьми, готуй із використанням скіла humanizer. Завантажуй його перед написанням або редагуванням таких текстів і дотримуйся його рекомендацій, зберігаючи точність, зміст.
+- **Human-Facing Text:** Prepare documentation, presentations, letters, specifications, and other materials intended for human readers using the humanizer skill. Load it before writing or editing such texts and follow its recommendations while preserving accuracy and substance.
 
 ## 3. Agent Role and Authority
 
@@ -217,7 +219,7 @@ Use this profile only when `{{active_profile}}` is `flutterflow`.
 - Validate external inputs and handle expected failure modes.
 - Prefer explicit types and validated data boundaries.
 - Reuse existing abstractions when they fit; avoid premature abstractions that add no clear value.
-- Add or update tests for behavior changes when the project has an applicable test layer.
+- Add or update tests for behavior changes when the project has an applicable test layer. Whenever a task requires tests, write or update those tests before changing the implementation they cover.
 - Do not cut scope silently to make a task appear complete.
 
 ### Repository-specific conventions
@@ -350,3 +352,4 @@ Work is complete only when all applicable conditions are satisfied:
 - Update the workspace tree and relevant paths here when the canonical structure changes.
 - Preserve the active profile when updating this file in an initialized workspace.
 - Record the template version and active profile during initialization when template metadata is introduced.
+- **Workspace Registration:** Always register any newly created or adopted workspace in the master registry `WORKSPACES.md` in `ChDev-agentic-workspaсe`, recording its name, location, technology profile, agent rules file, installed skills, and purpose.

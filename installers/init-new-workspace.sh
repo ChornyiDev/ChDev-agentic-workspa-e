@@ -375,9 +375,10 @@ display_list() {
 }
 
 printf '\nWorkspace initialized successfully.\n'
-printf '  Target:   %s\n' "$TARGET_DIR"
-printf '  Project:  %s\n' "$PROJECT_NAME"
-printf '  Profile:  %s\n' "$PROFILE"
-printf '  Skills:   %s\n' "$(display_list "$SKILLS")"
+printf '  Target:    %s\n' "$TARGET_DIR"
+printf '  Project:   %s\n' "$PROJECT_NAME"
+printf '  Profile:   %s\n' "$PROFILE"
+printf '  Skills:    %s\n' "$(display_list "$SKILLS")"
 printf '  Workflows: %s\n' "$(display_list "$WORKFLOWS")"
+printf '  Registry:  MUST be registered in WORKSPACES.md (in ChDev-agentic-workspaсe).\n'
 printf '\nReview AGENTS.md and roadmap/specs/ before starting implementation.\n'
